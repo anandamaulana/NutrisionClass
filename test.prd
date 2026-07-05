@@ -1,0 +1,603 @@
+Based on the uploaded thesis, the application can be transformed into a **web-based Decision Support System (DSS)** for determining healthy menus for the **Free Nutritious Meal Program (MBG)** using the **K-Nearest Neighbor (KNN)** algorithm. The research already defines the problem, input variables, algorithm, and expected output.  
+
+# Product Requirements Document (PRD)
+
+## Product Name
+
+**NutriClass - Healthy Menu Recommendation System**
+
+---
+
+# 1. Overview
+
+### Problem Statement
+
+Currently, healthy menu selection for the MBG program is performed manually. Since every food has different nutritional values (calories, protein, fat, carbohydrates), determining whether a menu is healthy becomes time-consuming and prone to inconsistency.
+
+The system will automate this process by using the **K-Nearest Neighbor (KNN)** algorithm to classify food menus into:
+
+* Healthy
+* Fairly Healthy
+* Unhealthy
+
+based on nutritional values.
+
+---
+
+# 2. Objectives
+
+Build a web application that enables nutrition officers to:
+
+* Store food nutritional data
+* Manage training datasets
+* Run KNN classification
+* Get healthy menu recommendations
+* View classification history
+* Export reports
+
+---
+
+# 3. Target Users
+
+### Administrator
+
+Responsibilities
+
+* Manage users
+* Configure K value
+* Manage datasets
+* View reports
+
+---
+
+### Nutrition Officer
+
+Responsibilities
+
+* Input food menus
+* View recommendations
+* Perform classification
+* Download reports
+
+---
+
+# 4. User Flow
+
+Login
+
+↓
+
+Dashboard
+
+↓
+
+Food Dataset
+
+↓
+
+Input Menu
+
+↓
+
+Run KNN
+
+↓
+
+Recommendation Result
+
+↓
+
+Save History
+
+↓
+
+Report
+
+---
+
+# 5. Functional Requirements
+
+## Authentication
+
+### Login
+
+Fields
+
+* Username
+* Password
+
+Buttons
+
+* Login
+* Forgot Password
+
+---
+
+## Dashboard
+
+Display
+
+* Total Foods
+* Total Classification
+* Healthy Menus
+* Unhealthy Menus
+* Accuracy (optional)
+
+Charts
+
+* Classification Statistics
+* Nutrition Distribution
+
+---
+
+## Food Dataset Management
+
+CRUD
+
+Fields
+
+| Field        | Type                             |
+| ------------ | -------------------------------- |
+| Food Name    | Text                             |
+| Calories     | Number                           |
+| Protein      | Decimal                          |
+| Fat          | Decimal                          |
+| Carbohydrate | Decimal                          |
+| Category     | Healthy/Fairly Healthy/Unhealthy |
+
+Functions
+
+* Add
+* Edit
+* Delete
+* Search
+* Pagination
+
+---
+
+## Training Dataset
+
+Features
+
+Upload
+
+CSV
+
+Columns
+
+Food Name
+
+Calories
+
+Protein
+
+Fat
+
+Carbohydrate
+
+Category
+
+---
+
+## Test Data
+
+User enters
+
+Food Name
+
+Calories
+
+Protein
+
+Fat
+
+Carbohydrate
+
+Click
+
+Classify
+
+---
+
+## KNN Module
+
+Processing Steps
+
+1. Normalize data (Min-Max)
+
+2. Calculate Euclidean Distance
+
+3. Sort distances
+
+4. Select K nearest neighbors
+
+5. Majority voting
+
+6. Display recommendation
+
+As described in the research methodology.  
+
+---
+
+## Recommendation Result
+
+Display
+
+Input Nutrition
+
+↓
+
+Nearest Neighbors
+
+↓
+
+Distance
+
+↓
+
+Majority Vote
+
+↓
+
+Result
+
+Example
+
+Menu:
+Chicken Rice
+
+Calories:
+480
+
+Protein:
+32
+
+Fat:
+18
+
+Carbs:
+58
+
+Prediction
+
+Healthy
+
+Confidence
+
+80%
+
+Nearest Neighbor Table
+
+| Food | Distance | Category |
+| ---- | -------- | -------- |
+
+---
+
+## Classification History
+
+Columns
+
+Date
+
+Food
+
+Calories
+
+Protein
+
+Fat
+
+Carbs
+
+Result
+
+User
+
+Action
+
+View
+
+Delete
+
+Export PDF
+
+---
+
+## Reports
+
+Generate
+
+PDF
+
+Excel
+
+Date Filter
+
+Monthly
+
+Yearly
+
+Custom
+
+---
+
+# 6. Non-functional Requirements
+
+### Performance
+
+Classification
+
+< 2 seconds
+
+---
+
+### Security
+
+* Login Required
+* Password Hashing
+* Session Authentication
+
+---
+
+### Availability
+
+24/7
+
+---
+
+### Responsive
+
+Desktop
+
+Tablet
+
+Mobile
+
+---
+
+# 7. Database Design
+
+## users
+
+```
+id
+name
+email
+password
+role
+created_at
+```
+
+---
+
+## foods
+
+```
+id
+food_name
+calories
+protein
+fat
+carbohydrate
+category
+created_at
+```
+
+---
+
+## classifications
+
+```
+id
+food_name
+calories
+protein
+fat
+carbohydrate
+predicted_category
+k_value
+created_by
+created_at
+```
+
+---
+
+## settings
+
+```
+id
+k_value
+normalization
+updated_at
+```
+
+---
+
+# 8. Pages
+
+## Login
+
+---
+
+## Dashboard
+
+Cards
+
+* Total Dataset
+* Healthy
+* Fairly Healthy
+* Unhealthy
+
+Charts
+
+---
+
+## Food Dataset
+
+Table
+
+Filters
+
+Search
+
+CRUD
+
+---
+
+## Classification
+
+Input Form
+
+↓
+
+Prediction Button
+
+↓
+
+Result Card
+
+↓
+
+Nearest Neighbor Table
+
+---
+
+## History
+
+Table
+
+Filter
+
+Export
+
+---
+
+## Reports
+
+PDF
+
+Excel
+
+---
+
+## Settings
+
+K Value
+
+Normalization
+
+User Management
+
+---
+
+# 9. API Endpoints
+
+Authentication
+
+```
+POST /login
+POST /logout
+```
+
+Foods
+
+```
+GET /foods
+POST /foods
+PUT /foods/{id}
+DELETE /foods/{id}
+```
+
+Classification
+
+```
+POST /classification
+GET /classification/history
+```
+
+Reports
+
+```
+GET /reports/pdf
+GET /reports/excel
+```
+
+Users
+
+```
+GET /users
+POST /users
+PUT /users/{id}
+DELETE /users/{id}
+```
+
+---
+
+# 10. Tech Stack
+
+Backend
+
+* ASP.NET Core Web API
+* Django
+* Laravel
+
+Recommended:
+**ASP.NET Core 9**
+
+Frontend
+
+* React.js
+* Next.js
+
+Recommended:
+**Next.js + Tailwind CSS**
+
+Database
+
+* PostgreSQL
+* MySQL
+
+Recommended:
+**PostgreSQL**
+
+Machine Learning
+
+* Native KNN implementation
+* NumPy (optional if using Python)
+
+Authentication
+
+* JWT
+* Cookie Authentication
+
+---
+
+# 11. Future Enhancements
+
+* AI-powered meal recommendations
+* Daily/weekly meal planning
+* Nutritional charts and analytics
+* Multiple recipient profiles (children, pregnant women, elderly)
+* Food image recognition
+* Barcode nutrition lookup
+* Mobile application
+* Integration with the Indonesian Food Composition Database (TKPI)
+
+---
+
+## Suggested MVP
+
+For a final-year project, the MVP should include:
+
+* ✅ User authentication
+* ✅ Food dataset CRUD
+* ✅ Training dataset management
+* ✅ Min-Max normalization
+* ✅ KNN classification
+* ✅ Euclidean distance calculation
+* ✅ Healthy menu recommendation
+* ✅ Classification history
+* ✅ PDF report generation
+* ✅ Dashboard with summary statistics
+
+This scope aligns well with the thesis objectives while remaining practical to implement within a typical undergraduate project timeline.
