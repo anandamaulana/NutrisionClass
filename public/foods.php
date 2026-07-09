@@ -131,13 +131,40 @@ render_flash();
 </table>
 
 <div class="pagination">
-    <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+    <?php if ($page > 1): ?>
+        <a href="foods.php?page=<?= $page - 1 ?>&q=<?= urlencode($search) ?>">&laquo; Prev</a>
+    <?php else: ?>
+        <span class="disabled">&laquo; Prev</span>
+    <?php endif; ?>
+
+    <?php
+    $windowStart = max(1, $page - 2);
+    $windowEnd = min($totalPages, $page + 2);
+    ?>
+
+    <?php if ($windowStart > 1): ?>
+        <a href="foods.php?page=1&q=<?= urlencode($search) ?>">1</a>
+        <?php if ($windowStart > 2): ?><span class="ellipsis">&hellip;</span><?php endif; ?>
+    <?php endif; ?>
+
+    <?php for ($p = $windowStart; $p <= $windowEnd; $p++): ?>
         <?php if ($p === $page): ?>
             <span class="current"><?= $p ?></span>
         <?php else: ?>
             <a href="foods.php?page=<?= $p ?>&q=<?= urlencode($search) ?>"><?= $p ?></a>
         <?php endif; ?>
     <?php endfor; ?>
+
+    <?php if ($windowEnd < $totalPages): ?>
+        <?php if ($windowEnd < $totalPages - 1): ?><span class="ellipsis">&hellip;</span><?php endif; ?>
+        <a href="foods.php?page=<?= $totalPages ?>&q=<?= urlencode($search) ?>"><?= $totalPages ?></a>
+    <?php endif; ?>
+
+    <?php if ($page < $totalPages): ?>
+        <a href="foods.php?page=<?= $page + 1 ?>&q=<?= urlencode($search) ?>">Next &raquo;</a>
+    <?php else: ?>
+        <span class="disabled">Next &raquo;</span>
+    <?php endif; ?>
 </div>
 
 <h2 style="margin-top:2rem;">Import Ingredient Dataset (CSV)</h2>

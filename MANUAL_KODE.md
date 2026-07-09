@@ -1,4 +1,4 @@
-# Manual Book — Dokumentasi Kode & Teknis
+ # Manual Book — Dokumentasi Kode & Teknis
 
 ## NutriClass — Sistem Pendukung Keputusan Klasifikasi Menu MBG
 
@@ -245,13 +245,13 @@ Semua halaman di bawah ini memerlukan sesi login (`require_login()`), kecuali di
 | `index.php` | GET | Redirect ke `dashboard.php` (sudah login) atau `login.php`. |
 | `login.php` | GET/POST | Form login; POST memverifikasi kredensial, set session. |
 | `logout.php` | GET | Hapus session, redirect ke login. |
-| `dashboard.php` | GET | Kartu ringkasan + 2 grafik batang (agregat dari `foods` & `classifications`). |
-| `foods.php` | GET/POST | List+cari+paginate (`GET`); hapus & import CSV (`POST`, param `action`). |
+| `dashboard.php` | GET | Kartu ringkasan + 2 grafik batang (agregat dari `foods` & `classifications`) + tabel 10 menu `Healthy` terbaru dari `classifications`. |
+| `foods.php` | GET/POST | List+cari+paginate (`GET`, windowed — halaman saat ini ±2 + first/last + tombol Prev/Next); hapus & import CSV (`POST`, param `action`). |
 | `food_form.php` | GET/POST | Form tambah (`?id` kosong) / edit (`?id=<id>`) satu bahan. |
 | `food_search.php` | GET | **JSON** — `?q=<keyword>`, maks 12 hasil, dipakai `classify.js`. |
 | `classify.php` | GET/POST | GET: form kosong. POST: terima `items[i][food_id]`/`items[i][grams]`, hitung total di server, jalankan `Knn::classify()`, simpan ke `classifications`. |
 | `history.php` | GET/POST | List riwayat + filter tanggal (`GET`); hapus (`POST`, cek kepemilikan/role). |
-| `classification_view.php` | GET | Detail satu baris riwayat; menghitung ulang tabel tetangga dari data tersimpan. |
+| `classification_view.php` | GET | Detail satu baris riwayat; menghitung ulang tabel tetangga dari data tersimpan; bagian Report (link ke `reports.php?id=` untuk preview/CSV/PDF) dan tombol Cetak (`window.print()`, dibantu CSS `@media print` untuk sembunyikan nav & tombol non-cetak). |
 | `reports.php` | GET | Preview (default), atau export via `?format=csv` / `?format=pdf`; filter `?period=monthly\|yearly\|custom`, atau `?id=<id>` untuk satu baris. |
 | `settings.php` | GET/POST | **Admin only.** Ubah `k_value`. |
 | `users.php` | GET/POST | **Admin only.** List, tambah (`action=create`), hapus (`action=delete`) user. |

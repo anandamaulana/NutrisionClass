@@ -205,6 +205,8 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 }
 .pagination a:hover { border-color: var(--accent); color: var(--accent); }
 .pagination .current { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.pagination .disabled { opacity: 0.4; cursor: default; }
+.pagination .ellipsis { border: none; padding: 0.3rem 0.15rem; }
 
 /* Ingredient search suggestions (Classify page) */
 
@@ -239,3 +241,11 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .badge-healthy { background: var(--good-bg); color: var(--good); }
 .badge-fairly { background: var(--warn-bg); color: var(--warn); }
 .badge-unhealthy { background: var(--danger-bg); color: var(--danger); }
+
+/* Printing — hide chrome/nav and interactive controls, keep only page content */
+
+@media print {
+    .topbar, .no-print { display: none !important; }
+    .content { max-width: none; margin: 0; padding: 0; }
+    body { color: #000; background: #fff; }
+}

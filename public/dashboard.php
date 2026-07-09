@@ -41,6 +41,15 @@ function render_bar_chart(array $counts): void
 $classificationStats = category_counts($db, 'classifications', 'predicted_category');
 $nutritionDistribution = category_counts($db, 'foods', 'category');
 
+$healthyMenus = $db->query("
+    SELECT c.id, c.food_name, c.calories, c.protein, c.fat, c.carbohydrate, c.created_at, u.name AS user_name
+    FROM classifications c
+    LEFT JOIN users u ON u.id = c.created_by
+    WHERE c.predicted_category = 'Healthy'
+    ORDER BY c.created_at DESC
+    LIMIT 10
+")->fetchAll();
+
 render_header('Dashboard');
 ?>
 
@@ -74,5 +83,28 @@ render_header('Dashboard');
 <div class="bar-chart">
     <?php render_bar_chart($nutritionDistribution); ?>
 </div>
+
+<h2>Recent Healthy Menus</h2>
+<table>
+    <thead>
+        <tr><th>Date</th><th>Menu</th><th>Calories</th><th>Protein</th><th>Fat</th><th>Carbohydrate</th><th>Classified By</th></tr>
+    </thead>
+    <tbody>
+        <?php foreach ($healthyMenus as $menu): ?>
+            <tr>
+                <td><?= htmlspecialchars($menu['created_at']) ?></td>
+                <td><a href="classification_view.php?id=<?= $menu['id'] ?>"><?= htmlspecialchars($menu['food_name']) ?></a></td>
+                <td><?= htmlspecialchars($menu['calories']) ?></td>
+                <td><?= htmlspecialchars($menu['protein']) ?></td>
+                <td><?= htmlspecialchars($menu['fat']) ?></td>
+                <td><?= htmlspecialchars($menu['carbohydrate']) ?></td>
+                <td><?= htmlspecialchars($menu['user_name'] ?? 'Unknown') ?></td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$healthyMenus): ?>
+            <tr><td colspan="7">No healthy menus classified yet.</td></tr>
+        <?php endif; ?>
+    </tbody>
+</table>
 
 <?php render_footer(); ?>

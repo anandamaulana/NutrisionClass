@@ -78,6 +78,18 @@ render_header('Classification Detail');
     </table>
 <?php endif; ?>
 
-<p style="margin-top:1rem;"><a class="btn btn-secondary" href="history.php">Back to History</a></p>
+<h2 style="margin-top:1.5rem;">Report</h2>
+<p>Export this classification as a formal report.</p>
+<p class="toolbar no-print">
+    <a class="btn" href="reports.php?id=<?= $record['id'] ?>">View in Reports</a>
+    <a class="btn" href="reports.php?id=<?= $record['id'] ?>&format=csv">Export Excel (CSV)</a>
+    <a class="btn" href="reports.php?id=<?= $record['id'] ?>&format=pdf">Export PDF</a>
+</p>
+
+<h2 style="margin-top:1.5rem;">Print</h2>
+<p class="no-print">Print this classification detail directly from the browser.</p>
+<p class="no-print"><button type="button" class="btn btn-secondary" onclick="window.print()">Cetak / Print</button></p>
+
+<p class="no-print" style="margin-top:1rem;"><a class="btn btn-secondary" href="history.php">Back to History</a></p>
 
 <?php render_footer(); ?>
