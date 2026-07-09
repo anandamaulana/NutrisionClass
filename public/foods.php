@@ -58,6 +58,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+if (($_GET['action'] ?? '') === 'template') {
+    header('Content-Type: text/csv');
+    header('Content-Disposition: attachment; filename="food_dataset_template.csv"');
+    $out = fopen('php://output', 'w');
+    fputcsv($out, ['Food Name', 'Serving Grams', 'Calories', 'Protein', 'Fat', 'Carbohydrate', 'Category']);
+    fputcsv($out, ['Dada Ayam Rebus', 100, 165, 31, 3.6, 0, 'Healthy']);
+    fputcsv($out, ['Nasi Putih', 100, 130, 2.7, 0.3, 28, 'Fairly Healthy']);
+    fputcsv($out, ['Bakwan Goreng', 50, 280, 4, 18, 25, 'Unhealthy']);
+    fclose($out);
+    exit;
+}
+
 $search = trim($_GET['q'] ?? '');
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $perPage = 20;
@@ -84,7 +96,10 @@ render_flash();
 
 <div class="toolbar">
     <form method="get" class="inline">
-        <input type="text" name="q" placeholder="Search food name..." value="<?= htmlspecialchars($search) ?>">
+        <div class="field" style="position:relative; max-width:420px; margin-bottom:0;">
+            <input type="text" id="food-search-input" name="q" autocomplete="off" placeholder="Search food name..." value="<?= htmlspecialchars($search) ?>">
+            <div id="food-search-suggestions" class="suggestions"></div>
+        </div>
         <button type="submit" class="btn btn-secondary">Search</button>
     </form>
     <a class="btn" href="food_form.php">+ Add Food</a>
@@ -169,10 +184,12 @@ render_flash();
 
 <h2 style="margin-top:2rem;">Import Ingredient Dataset (CSV)</h2>
 <p>Columns: <code>Food Name, Serving Grams, Calories, Protein, Fat, Carbohydrate, Category</code>. Nutrition values are per the given serving size (typically 100g). Category must be one of: <?= htmlspecialchars(implode(', ', FOOD_CATEGORIES)) ?>.</p>
+<p><a class="btn btn-secondary" href="foods.php?action=template">Download Template</a></p>
 <form method="post" enctype="multipart/form-data">
     <input type="hidden" name="action" value="import">
     <input type="file" name="csv_file" accept=".csv" required>
     <button type="submit" class="btn">Upload</button>
 </form>
 
+<script src="assets/foods_search.js"></script>
 <?php render_footer(); ?>

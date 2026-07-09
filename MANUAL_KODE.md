@@ -56,7 +56,7 @@ public/                     # document root — HANYA folder ini yang bisa diaks
   login.php / logout.php    # autentikasi berbasis session
   dashboard.php             # kartu ringkasan + grafik batang
   foods.php / food_form.php # CRUD dataset bahan + import CSV
-  food_search.php           # endpoint JSON untuk autocomplete di Classify
+  food_search.php           # endpoint JSON untuk autocomplete di Classify & Food Dataset
   classify.php              # penyusun menu + klasifikasi KNN
   history.php / classification_view.php   # riwayat klasifikasi + detail
   reports.php                # laporan dengan filter periode + export CSV/PDF
@@ -246,9 +246,9 @@ Semua halaman di bawah ini memerlukan sesi login (`require_login()`), kecuali di
 | `login.php` | GET/POST | Form login; POST memverifikasi kredensial, set session. |
 | `logout.php` | GET | Hapus session, redirect ke login. |
 | `dashboard.php` | GET | Kartu ringkasan + 2 grafik batang (agregat dari `foods` & `classifications`) + tabel 10 menu `Healthy` terbaru dari `classifications`. |
-| `foods.php` | GET/POST | List+cari+paginate (`GET`, windowed — halaman saat ini ±2 + first/last + tombol Prev/Next); hapus & import CSV (`POST`, param `action`). |
+| `foods.php` | GET/POST | List+cari+paginate (`GET`, windowed — halaman saat ini ±2 + first/last + tombol Prev/Next); kotak cari punya dropdown suggestion live (`assets/foods_search.js`, panggil `food_search.php`) — klik saran langsung submit form; `?action=template` (`GET`) unduh CSV kosong berisi header + 3 baris contoh (satu per kategori) yang bisa langsung diisi lalu diupload lagi; hapus & import CSV (`POST`, param `action`). |
 | `food_form.php` | GET/POST | Form tambah (`?id` kosong) / edit (`?id=<id>`) satu bahan. |
-| `food_search.php` | GET | **JSON** — `?q=<keyword>`, maks 12 hasil, dipakai `classify.js`. |
+| `food_search.php` | GET | **JSON** — `?q=<keyword>`, maks 12 hasil, dipakai `classify.js` dan `foods_search.js`. |
 | `classify.php` | GET/POST | GET: form kosong. POST: terima `items[i][food_id]`/`items[i][grams]`, hitung total di server, jalankan `Knn::classify()`, simpan ke `classifications`. |
 | `history.php` | GET/POST | List riwayat + filter tanggal (`GET`); hapus (`POST`, cek kepemilikan/role). |
 | `classification_view.php` | GET | Detail satu baris riwayat; menghitung ulang tabel tetangga dari data tersimpan; bagian Report (link ke `reports.php?id=` untuk preview/CSV/PDF) dan tombol Cetak (`window.print()`, dibantu CSS `@media print` untuk sembunyikan nav & tombol non-cetak). |

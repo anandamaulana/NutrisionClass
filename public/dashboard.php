@@ -12,6 +12,7 @@ $db = get_db_connection();
 $totalFoods = (int) $db->query('SELECT COUNT(*) FROM foods')->fetchColumn();
 $totalClassifications = (int) $db->query('SELECT COUNT(*) FROM classifications')->fetchColumn();
 $healthyCount = (int) $db->query("SELECT COUNT(*) FROM classifications WHERE predicted_category = 'Healthy'")->fetchColumn();
+$fairlyHealthyCount = (int) $db->query("SELECT COUNT(*) FROM classifications WHERE predicted_category = 'Fairly Healthy'")->fetchColumn();
 $unhealthyCount = (int) $db->query("SELECT COUNT(*) FROM classifications WHERE predicted_category = 'Unhealthy'")->fetchColumn();
 
 function category_counts(PDO $db, string $table, string $column): array
@@ -65,6 +66,10 @@ render_header('Dashboard');
     <div class="card">
         <div class="label">Healthy Menus</div>
         <div class="value"><?= $healthyCount ?></div>
+    </div>
+    <div class="card">
+        <div class="label">Fairly Healthy Menus</div>
+        <div class="value"><?= $fairlyHealthyCount ?></div>
     </div>
     <div class="card">
         <div class="label">Unhealthy Menus</div>
