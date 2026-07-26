@@ -36,6 +36,14 @@ foreach ($errors as $error) {
     <div class="field">
         <label for="k_value">K Value (number of nearest neighbors)</label>
         <input type="number" id="k_value" name="k_value" min="1" max="50" value="<?= (int) $settings['k_value'] ?>" required>
+        <p class="k-compare-hint" style="margin-top:0.5rem;">
+            K menentukan berapa tetangga terdekat yang dimintai suara. <strong>K kecil</strong> (mis. 1&ndash;3) lebih
+            sensitif terhadap noise/outlier &mdash; satu data pencilan bisa mengubah hasil. <strong>K besar</strong> lebih
+            stabil/halus, tapi berisiko memasukkan tetangga yang sebenarnya kurang relevan (underfitting). Nilai
+            <strong>ganjil</strong> dipilih agar voting tiga kategori tidak mudah seri. Tidak ada rumus pasti untuk
+            memilih K &mdash; bisa dibandingkan langsung di halaman Classify (&ldquo;Perbandingan Nilai K&rdquo;) sebelum
+            menetapkannya di sini.
+        </p>
     </div>
     <div class="field">
         <label>Normalization</label>

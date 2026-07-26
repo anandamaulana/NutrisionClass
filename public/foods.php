@@ -71,21 +71,32 @@ if (($_GET['action'] ?? '') === 'template') {
 }
 
 $search = trim($_GET['q'] ?? '');
+$category = trim($_GET['category'] ?? '');
+if (!in_array($category, FOOD_CATEGORIES, true)) {
+    $category = '';
+}
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $perPage = 20;
 $offset = ($page - 1) * $perPage;
 
+$conditions = [];
+$params = [];
 if ($search !== '') {
-    $countStmt = $db->prepare('SELECT COUNT(*) FROM foods WHERE food_name LIKE ?');
-    $countStmt->execute(["%{$search}%"]);
-    $total = (int) $countStmt->fetchColumn();
-
-    $stmt = $db->prepare('SELECT * FROM foods WHERE food_name LIKE ? ORDER BY id DESC LIMIT ' . $perPage . ' OFFSET ' . $offset);
-    $stmt->execute(["%{$search}%"]);
-} else {
-    $total = (int) $db->query('SELECT COUNT(*) FROM foods')->fetchColumn();
-    $stmt = $db->query('SELECT * FROM foods ORDER BY id DESC LIMIT ' . $perPage . ' OFFSET ' . $offset);
+    $conditions[] = 'food_name LIKE ?';
+    $params[] = "%{$search}%";
 }
+if ($category !== '') {
+    $conditions[] = 'category = ?';
+    $params[] = $category;
+}
+$where = $conditions ? ' WHERE ' . implode(' AND ', $conditions) : '';
+
+$countStmt = $db->prepare('SELECT COUNT(*) FROM foods' . $where);
+$countStmt->execute($params);
+$total = (int) $countStmt->fetchColumn();
+
+$stmt = $db->prepare('SELECT * FROM foods' . $where . ' ORDER BY id DESC LIMIT ' . $perPage . ' OFFSET ' . $offset);
+$stmt->execute($params);
 
 $foods = $stmt->fetchAll();
 $totalPages = max(1, (int) ceil($total / $perPage));
@@ -99,6 +110,14 @@ render_flash();
         <div class="field" style="position:relative; max-width:420px; margin-bottom:0;">
             <input type="text" id="food-search-input" name="q" autocomplete="off" placeholder="Search food name..." value="<?= htmlspecialchars($search) ?>">
             <div id="food-search-suggestions" class="suggestions"></div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+            <select name="category">
+                <option value="">All Categories</option>
+                <?php foreach (FOOD_CATEGORIES as $cat): ?>
+                    <option value="<?= htmlspecialchars($cat) ?>" <?= $cat === $category ? 'selected' : '' ?>><?= htmlspecialchars($cat) ?></option>
+                <?php endforeach; ?>
+            </select>
         </div>
         <button type="submit" class="btn btn-secondary">Search</button>
     </form>
@@ -147,7 +166,7 @@ render_flash();
 
 <div class="pagination">
     <?php if ($page > 1): ?>
-        <a href="foods.php?page=<?= $page - 1 ?>&q=<?= urlencode($search) ?>">&laquo; Prev</a>
+        <a href="foods.php?page=<?= $page - 1 ?>&q=<?= urlencode($search) ?>&category=<?= urlencode($category) ?>">&laquo; Prev</a>
     <?php else: ?>
         <span class="disabled">&laquo; Prev</span>
     <?php endif; ?>
@@ -158,7 +177,7 @@ render_flash();
     ?>
 
     <?php if ($windowStart > 1): ?>
-        <a href="foods.php?page=1&q=<?= urlencode($search) ?>">1</a>
+        <a href="foods.php?page=1&q=<?= urlencode($search) ?>&category=<?= urlencode($category) ?>">1</a>
         <?php if ($windowStart > 2): ?><span class="ellipsis">&hellip;</span><?php endif; ?>
     <?php endif; ?>
 
@@ -166,17 +185,17 @@ render_flash();
         <?php if ($p === $page): ?>
             <span class="current"><?= $p ?></span>
         <?php else: ?>
-            <a href="foods.php?page=<?= $p ?>&q=<?= urlencode($search) ?>"><?= $p ?></a>
+            <a href="foods.php?page=<?= $p ?>&q=<?= urlencode($search) ?>&category=<?= urlencode($category) ?>"><?= $p ?></a>
         <?php endif; ?>
     <?php endfor; ?>
 
     <?php if ($windowEnd < $totalPages): ?>
         <?php if ($windowEnd < $totalPages - 1): ?><span class="ellipsis">&hellip;</span><?php endif; ?>
-        <a href="foods.php?page=<?= $totalPages ?>&q=<?= urlencode($search) ?>"><?= $totalPages ?></a>
+        <a href="foods.php?page=<?= $totalPages ?>&q=<?= urlencode($search) ?>&category=<?= urlencode($category) ?>"><?= $totalPages ?></a>
     <?php endif; ?>
 
     <?php if ($page < $totalPages): ?>
-        <a href="foods.php?page=<?= $page + 1 ?>&q=<?= urlencode($search) ?>">Next &raquo;</a>
+        <a href="foods.php?page=<?= $page + 1 ?>&q=<?= urlencode($search) ?>&category=<?= urlencode($category) ?>">Next &raquo;</a>
     <?php else: ?>
         <span class="disabled">Next &raquo;</span>
     <?php endif; ?>

@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/includes/auth.php';
 require_once __DIR__ . '/../src/includes/layout.php';
 require_once __DIR__ . '/../src/config/database.php';
 require_once __DIR__ . '/../src/services/Knn.php';
+require_once __DIR__ . '/../src/includes/insight.php';
 
 require_login();
 
@@ -20,14 +21,16 @@ if (!$record) {
     exit;
 }
 
+$totals = [
+    'calories' => (float) $record['calories'],
+    'protein' => (float) $record['protein'],
+    'fat' => (float) $record['fat'],
+    'carbohydrate' => (float) $record['carbohydrate'],
+];
+
 $neighbors = [];
 try {
-    $result = Knn::classify($db, [
-        'calories' => (float) $record['calories'],
-        'protein' => (float) $record['protein'],
-        'fat' => (float) $record['fat'],
-        'carbohydrate' => (float) $record['carbohydrate'],
-    ], (int) $record['k_value']);
+    $result = Knn::classify($db, $totals, (int) $record['k_value']);
     $neighbors = $result['neighbors'];
 } catch (RuntimeException $e) {
     // Food dataset may have changed since this classification was made; skip neighbor recomputation.
@@ -77,6 +80,11 @@ render_header('Classification Detail');
         </tbody>
     </table>
 <?php endif; ?>
+
+<h2 style="margin-top:1.5rem;">Kesimpulan</h2>
+<?php render_classification_insight($totals, $record['predicted_category']); ?>
+
+<?php render_k_comparison($db, $totals, (int) $record['k_value']); ?>
 
 <h2 style="margin-top:1.5rem;">Report</h2>
 <p>Export this classification as a formal report.</p>

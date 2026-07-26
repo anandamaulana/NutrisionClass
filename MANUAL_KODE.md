@@ -69,6 +69,7 @@ src/
   includes/auth.php           # current_user(), require_login(), require_admin()
   includes/layout.php         # render_header(), render_footer(), category_badge(), flash helpers
   includes/constants.php       # FOOD_CATEGORIES (daftar kategori valid)
+  includes/insight.php         # render_classification_insight(), render_k_comparison() — dipakai classify.php & classification_view.php
   services/Knn.php             # mesin klasifikasi KNN
   services/ReportRange.php     # resolusi filter periode (monthly/yearly/custom) di Reports
 test.prd                    # Product Requirements Document (spesifikasi awal)
@@ -175,6 +176,14 @@ foods  ── tidak berelasi langsung ke tabel lain secara FK;
    berdasarkan jarak sebelum voting).
 7. **Confidence** = (jumlah tetangga dengan kategori pemenang ÷ K) × 100%.
 
+`Knn::classify(PDO $db, array $input, int $k)` menjalankan ketujuh langkah di atas untuk satu nilai
+K. `Knn::classifyMultiple(PDO $db, array $input, array $kValues)` melakukan hal yang sama untuk
+**beberapa** nilai K sekaligus (dipakai oleh panel "Perbandingan Nilai K" di `classify.php` dan
+`classification_view.php`) — langkah 1&ndash;4 (ambil data, normalisasi, hitung jarak, urutkan)
+cuma dijalankan **sekali**, lalu langkah 5&ndash;7 (ambil K teratas, voting, confidence) diulang per
+nilai K dari hasil urutan yang sama. Ini menghindari menghitung ulang jarak Euclidean ke seluruh
+dataset untuk tiap K yang mau dibandingkan.
+
 ### 5.2 Contoh Perhitungan (disederhanakan, 1 fitur)
 
 Misalkan hanya mempertimbangkan kalori, dengan K=3, dan tiga bahan referensi:
@@ -246,14 +255,14 @@ Semua halaman di bawah ini memerlukan sesi login (`require_login()`), kecuali di
 | `login.php` | GET/POST | Form login; POST memverifikasi kredensial, set session. |
 | `logout.php` | GET | Hapus session, redirect ke login. |
 | `dashboard.php` | GET | Kartu ringkasan + 2 grafik batang (agregat dari `foods` & `classifications`) + tabel 10 menu `Healthy` terbaru dari `classifications`. |
-| `foods.php` | GET/POST | List+cari+paginate (`GET`, windowed — halaman saat ini ±2 + first/last + tombol Prev/Next); kotak cari punya dropdown suggestion live (`assets/foods_search.js`, panggil `food_search.php`) — klik saran langsung submit form; `?action=template` (`GET`) unduh CSV kosong berisi header + 3 baris contoh (satu per kategori) yang bisa langsung diisi lalu diupload lagi; hapus & import CSV (`POST`, param `action`). |
+| `foods.php` | GET/POST | List+cari+paginate (`GET`, windowed — halaman saat ini ±2 + first/last + tombol Prev/Next); kotak cari punya dropdown suggestion live (`assets/foods_search.js`, panggil `food_search.php`) — klik saran langsung submit form; dropdown filter `category` (salah satu `FOOD_CATEGORIES`, dikombinasikan lewat `AND` dengan pencarian nama) dibawa terus lewat parameter pagination; `?action=template` (`GET`) unduh CSV kosong berisi header + 3 baris contoh (satu per kategori) yang bisa langsung diisi lalu diupload lagi; hapus & import CSV (`POST`, param `action`). |
 | `food_form.php` | GET/POST | Form tambah (`?id` kosong) / edit (`?id=<id>`) satu bahan. |
 | `food_search.php` | GET | **JSON** — `?q=<keyword>`, maks 12 hasil, dipakai `classify.js` dan `foods_search.js`. |
-| `classify.php` | GET/POST | GET: form kosong. POST: terima `items[i][food_id]`/`items[i][grams]`, hitung total di server, jalankan `Knn::classify()`, simpan ke `classifications`. |
+| `classify.php` | GET/POST | GET: form kosong. POST: terima `items[i][food_id]`/`items[i][grams]`, hitung total di server, jalankan `Knn::classify()`, simpan ke `classifications`. Hasil juga menampilkan panel **Kesimpulan** (`render_classification_insight()` — total gizi, rasio lemak, dan pedoman ambang pelabelan dataset, dengan catatan bahwa hasil aktual berasal dari voting tetangga, bukan menjalankan ulang pedoman itu) dan **Perbandingan Nilai K** (`render_k_comparison()` — hasil `Knn::classifyMultiple()` untuk K=3,5,7,9,11 plus K yang sedang dipakai, ditampilkan sebagai bar chart per kategori; murni informasi, tidak memengaruhi baris yang disimpan). |
 | `history.php` | GET/POST | List riwayat + filter tanggal (`GET`); hapus (`POST`, cek kepemilikan/role). |
-| `classification_view.php` | GET | Detail satu baris riwayat; menghitung ulang tabel tetangga dari data tersimpan; bagian Report (link ke `reports.php?id=` untuk preview/CSV/PDF) dan tombol Cetak (`window.print()`, dibantu CSS `@media print` untuk sembunyikan nav & tombol non-cetak). |
+| `classification_view.php` | GET | Detail satu baris riwayat; menghitung ulang tabel tetangga dari data tersimpan; panel **Kesimpulan** dan **Perbandingan Nilai K** yang sama seperti `classify.php`, dihitung ulang dari total gizi tersimpan; bagian Report (link ke `reports.php?id=` untuk preview/CSV/PDF) dan tombol Cetak (`window.print()`, dibantu CSS `@media print` untuk sembunyikan nav & tombol non-cetak). |
 | `reports.php` | GET | Preview (default), atau export via `?format=csv` / `?format=pdf`; filter `?period=monthly\|yearly\|custom`, atau `?id=<id>` untuk satu baris. |
-| `settings.php` | GET/POST | **Admin only.** Ubah `k_value`. |
+| `settings.php` | GET/POST | **Admin only.** Ubah `k_value`; field-nya disertai catatan singkat kenapa K kecil/besar/ganjil dipilih, dan pointer ke panel Perbandingan Nilai K di Classify untuk membandingkan sebelum menetapkan. |
 | `users.php` | GET/POST | **Admin only.** List, tambah (`action=create`), hapus (`action=delete`) user. |
 
 ---

@@ -242,6 +242,26 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .badge-fairly { background: var(--warn-bg); color: var(--warn); }
 .badge-unhealthy { background: var(--danger-bg); color: var(--danger); }
 
+/* Classification insight box — fat-ratio/calorie breakdown shown under a result */
+.insight-box { background: var(--paper); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.5rem; font-size: 0.88rem; color: var(--muted); }
+.insight-box p { margin: 0 0 0.6rem; }
+.insight-box p:last-child { margin-bottom: 0; }
+.insight-box strong { color: var(--ink); }
+.insight-box .formula { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--accent-bg); color: var(--accent-dark); padding: 0.1rem 0.4rem; border-radius: 4px; white-space: nowrap; }
+.insight-box .note { font-size: 0.82rem; color: var(--faint); }
+
+/* K-value comparison chart */
+.k-compare-hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; }
+.k-compare { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.75rem; }
+.k-compare-row { display: grid; grid-template-columns: 55px 130px 1fr 3.2rem; align-items: center; gap: 0.6rem; font-size: 0.85rem; padding: 0.3rem 0.4rem; border-radius: 6px; }
+.k-compare-row.is-current { background: var(--accent-bg); }
+.k-compare-row .k-label { font-weight: 700; font-variant-numeric: tabular-nums; }
+.k-bar-track { background: var(--border); border-radius: 999px; overflow: hidden; height: 12px; }
+.k-bar-fill { display: block; height: 100%; border-radius: 999px; }
+.k-bar-fill.healthy { background: var(--good); }
+.k-bar-fill.fairly { background: var(--warn); }
+.k-bar-fill.unhealthy { background: var(--danger); }
+
 /* Printing — hide chrome/nav and interactive controls, keep only page content */
 
 @media print {

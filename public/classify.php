@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/includes/auth.php';
 require_once __DIR__ . '/../src/includes/layout.php';
 require_once __DIR__ . '/../src/config/database.php';
 require_once __DIR__ . '/../src/services/Knn.php';
+require_once __DIR__ . '/../src/includes/insight.php';
 
 require_login();
 
@@ -166,6 +167,11 @@ foreach ($errors as $error) {
             <?php endforeach; ?>
         </tbody>
     </table>
+
+    <h2 style="margin-top:2rem;">Kesimpulan</h2>
+    <?php render_classification_insight($result['totals'], $result['prediction']); ?>
+
+    <?php render_k_comparison($db, $result['totals'], $kValue); ?>
 <?php endif; ?>
 
 <script src="assets/classify.js"></script>

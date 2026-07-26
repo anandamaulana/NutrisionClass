@@ -10,13 +10,38 @@ class Knn
      */
     public static function classify(PDO $db, array $input, int $k): array
     {
+        $sorted = self::sortedDistances($db, $input);
+
+        return self::voteFromSorted($sorted, $k);
+    }
+
+    /**
+     * Classify the same input against several K values at once, reusing a single
+     * distance computation/sort instead of recomputing it per K.
+     *
+     * @param array{calories: float, protein: float, fat: float, carbohydrate: float} $input
+     * @param int[] $kValues
+     * @return array<int, array{prediction: string, confidence: float, neighbors: array}> keyed by K
+     */
+    public static function classifyMultiple(PDO $db, array $input, array $kValues): array
+    {
+        $sorted = self::sortedDistances($db, $input);
+
+        $results = [];
+        foreach ($kValues as $k) {
+            $results[$k] = self::voteFromSorted($sorted, $k);
+        }
+
+        return $results;
+    }
+
+    private static function sortedDistances(PDO $db, array $input): array
+    {
         $foods = $db->query('SELECT id, food_name, calories, protein, fat, carbohydrate, category FROM foods')->fetchAll();
 
         if (!$foods) {
             throw new RuntimeException('No food dataset available to classify against.');
         }
-
-        $k = max(1, min($k, count($foods)));
 
         $bounds = [];
         foreach (self::FEATURES as $feature) {
@@ -45,7 +70,13 @@ class Knn
 
         usort($distances, static fn ($a, $b) => $a['distance'] <=> $b['distance']);
 
-        $neighbors = array_slice($distances, 0, $k);
+        return $distances;
+    }
+
+    private static function voteFromSorted(array $sorted, int $k): array
+    {
+        $k = max(1, min($k, count($sorted)));
+        $neighbors = array_slice($sorted, 0, $k);
 
         $votes = [];
         foreach ($neighbors as $neighbor) {
