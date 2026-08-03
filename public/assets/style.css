@@ -262,10 +262,101 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .k-bar-fill.fairly { background: var(--warn); }
 .k-bar-fill.unhealthy { background: var(--danger); }
 
+/* Login */
+
+.login-page { min-height: 100vh; display: flex; }
+
+.login-form-side {
+    flex: 1 1 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    background: var(--page);
+}
+
+.login-form-card { width: 100%; max-width: 340px; }
+
+.login-brand { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+.login-brand img { width: 44px; height: 44px; border-radius: 50%; display: block; }
+.login-brand span { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+
+.login-form-card .btn { width: 100%; text-align: center; margin-top: 0.4rem; padding: 0.6rem 1.05rem; }
+.login-form-card .field input { max-width: none; }
+
+.login-showcase {
+    flex: 1 1 55%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent) 55%, var(--accent-light));
+    color: #fff;
+}
+
+.login-showcase::before,
+.login-showcase::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+.login-showcase::before { width: 320px; height: 320px; top: -100px; right: -80px; }
+.login-showcase::after { width: 420px; height: 420px; bottom: -160px; left: -120px; background: rgba(255, 255, 255, 0.08); }
+
+.login-showcase-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(circle at 30% 30%, #000 0%, transparent 70%);
+}
+
+.login-showcase-content { position: relative; z-index: 1; max-width: 380px; }
+.login-showcase-content h2 { font-size: 1.6rem; margin: 0 0 0.6rem; color: #fff; letter-spacing: -0.01em; }
+.login-showcase-content p { margin: 0 0 1.75rem; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
+
+.login-features { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.login-features li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.92); }
+.login-features .icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-features .icon svg { width: 18px; height: 18px; stroke: #fff; }
+
+@media (max-width: 860px) {
+    .login-showcase { display: none; }
+}
+
+/* Report letterhead / signature — reports.php preview + PDF, and printed classification detail */
+.report-preview { border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; background: var(--paper); }
+.report-letterhead { display: flex; align-items: center; gap: 0.9rem; padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 2px solid var(--accent); }
+.report-logo { width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+.report-org { font-weight: 700; font-size: 1.05rem; color: var(--accent-dark); }
+.report-doc-title { font-weight: 600; font-size: 1rem; }
+.report-subtitle { font-size: 0.88rem; color: var(--muted); }
+.report-print-date { font-size: 0.8rem; color: var(--faint); margin-top: 0.15rem; }
+.report-signature { margin: 2.5rem 0 0.5rem auto; width: 260px; text-align: center; font-size: 0.9rem; }
+.report-signature .signature-caption { margin: 0 0 3.5rem; color: var(--muted); }
+.report-signature .signature-name { margin: 0; font-weight: 700; text-decoration: underline; }
+.report-signature .signature-role { margin: 0.15rem 0 0; color: var(--muted); }
+
 /* Printing — hide chrome/nav and interactive controls, keep only page content */
+
+.print-only { display: none; }
 
 @media print {
     .topbar, .no-print { display: none !important; }
+    .print-only { display: block; }
     .content { max-width: none; margin: 0; padding: 0; }
+    .report-preview { border: none; padding: 0; }
     body { color: #000; background: #fff; }
 }

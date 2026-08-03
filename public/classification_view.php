@@ -39,6 +39,8 @@ try {
 render_header('Classification Detail');
 ?>
 
+<?php render_report_letterhead($record['food_name'], 'assets/images/logo.png'); ?>
+
 <div class="card-row">
     <div class="card">
         <div class="label">Menu</div>
@@ -97,6 +99,8 @@ render_header('Classification Detail');
 <h2 style="margin-top:1.5rem;">Print</h2>
 <p class="no-print">Print this classification detail directly from the browser.</p>
 <p class="no-print"><button type="button" class="btn btn-secondary" onclick="window.print()">Cetak / Print</button></p>
+
+<?php render_report_signature(current_user()); ?>
 
 <p class="no-print" style="margin-top:1rem;"><a class="btn btn-secondary" href="history.php">Back to History</a></p>
 

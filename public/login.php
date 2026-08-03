@@ -43,28 +43,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <main class="content" style="max-width:360px; margin-top:4rem;">
-        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1.25rem;">
-            <img src="assets/images/logo.png" alt="NutriClass" style="width:48px; height:48px; border-radius:50%;">
-            <span style="font-weight:700; font-size:1.2rem;">NutriClass</span>
+    <div class="login-page">
+        <div class="login-form-side">
+            <div class="login-form-card">
+                <div class="login-brand">
+                    <img src="assets/images/logo.png" alt="NutriClass">
+                    <span>NutriClass</span>
+                </div>
+                <h1>Login</h1>
+
+                <?php if ($error): ?>
+                    <?php flash_message('error', $error); ?>
+                <?php endif; ?>
+
+                <form method="post" action="login.php">
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required autofocus>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+            </div>
         </div>
-        <h1>Login</h1>
-
-        <?php if ($error): ?>
-            <?php flash_message('error', $error); ?>
-        <?php endif; ?>
-
-        <form method="post" action="login.php">
-            <div class="field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required autofocus>
+        <div class="login-showcase">
+            <div class="login-showcase-grid"></div>
+            <div class="login-showcase-content">
+                <h2>Menu MBG yang lebih sehat, terpantau otomatis</h2>
+                <p>NutriClass membantu mengklasifikasikan menu Makan Bergizi Gratis menjadi Sehat, Cukup Sehat, atau Tidak Sehat berdasarkan kandungan gizinya.</p>
+                <ul class="login-features">
+                    <li>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </span>
+                        <span>Klasifikasi otomatis dengan algoritma K-Nearest Neighbor</span>
+                    </li>
+                    <li>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>
+                        </span>
+                        <span>Dataset lebih dari 1.300 bahan pangan siap pakai</span>
+                    </li>
+                    <li>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/></svg>
+                        </span>
+                        <span>Riwayat &amp; laporan klasifikasi yang bisa diekspor</span>
+                    </li>
+                </ul>
             </div>
-            <div class="field">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <button type="submit" class="btn">Login</button>
-        </form>
-    </main>
+        </div>
+    </div>
 </body>
 </html>

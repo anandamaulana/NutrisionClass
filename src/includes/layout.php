@@ -80,3 +80,47 @@ function category_badge(string $category): string
 
     return '<span class="badge ' . $class . '">' . htmlspecialchars($category) . '</span>';
 }
+
+function role_label(string $role): string
+{
+    return match ($role) {
+        'administrator' => 'Administrator',
+        'nutrition_officer' => 'Petugas Gizi',
+        default => $role,
+    };
+}
+
+/**
+ * Report letterhead: logo + title + print date. Used both on-screen (print-only, so it
+ * stays hidden while browsing and only appears via Ctrl+P) and inside the standalone PDF doc.
+ */
+function render_report_letterhead(string $subtitle, string $logoSrc, bool $printOnly = true): void
+{
+    $class = 'report-letterhead' . ($printOnly ? ' print-only' : '');
+    ?>
+    <div class="<?= $class ?>">
+        <img src="<?= htmlspecialchars($logoSrc) ?>" alt="NutriClass" class="report-logo">
+        <div class="report-heading">
+            <div class="report-org">NutriClass</div>
+            <div class="report-doc-title">Laporan Klasifikasi Menu MBG</div>
+            <div class="report-subtitle"><?= htmlspecialchars($subtitle) ?></div>
+            <div class="report-print-date">Dicetak pada: <?= date('Y-m-d H:i') ?></div>
+        </div>
+    </div>
+    <?php
+}
+
+/**
+ * Signature block naming whoever generated the report (the logged-in user at export time).
+ */
+function render_report_signature(array $user, bool $printOnly = true): void
+{
+    $class = 'report-signature' . ($printOnly ? ' print-only' : '');
+    ?>
+    <div class="<?= $class ?>">
+        <p class="signature-caption">Dibuat oleh,</p>
+        <p class="signature-name"><?= htmlspecialchars($user['name']) ?></p>
+        <p class="signature-role"><?= htmlspecialchars(role_label($user['role'])) ?></p>
+    </div>
+    <?php
+}
