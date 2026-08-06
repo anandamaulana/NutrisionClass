@@ -112,9 +112,13 @@ diawali titik koma (biasanya sudah aktif secara default):
 ```ini
 extension=pdo_mysql
 extension=mbstring
+extension=gd
 ```
 
-Simpan dan restart Apache jika ada perubahan.
+`gd` dibutuhkan karena laporan PDF (halaman **Reports**) menyisipkan logo aplikasi ke dalam
+file PDF-nya — tanpa extension ini, export PDF akan gagal dengan error `Fatal error: Uncaught
+Exception: The PHP GD extension is required, but is not installed.` Simpan dan restart Apache
+jika ada perubahan.
 
 ### 3.4 Siapkan Database Lewat phpMyAdmin
 
@@ -179,5 +183,6 @@ Tabel yang tersedia: `users`, `foods`, `classifications`, `settings`.
 | Import CSV gagal / baris terlewat | Pastikan urutan kolom `Food Name, Serving Grams, Calories, Protein, Fat, Carbohydrate, Category` dan nilai Category persis salah satu dari `Healthy`, `Fairly Healthy`, `Unhealthy`. |
 | Tidak bisa konek dari DBeaver (Docker) | Pastikan container `db` berjalan (`docker compose ps`) dan port `3306` tidak dipakai aplikasi lain. |
 | Reports (PDF) error / halaman putih | Folder `vendor/` tidak ada atau tidak lengkap — jalankan `composer install` (Docker: `docker compose exec app composer install`). |
-| XAMPP: halaman Reports tidak bisa export PDF | Extension `mbstring` belum aktif di `php.ini`, atau folder `vendor/` tidak ikut disalin. |
+| XAMPP: halaman Reports tidak bisa export PDF | Extension `mbstring` atau `gd` belum aktif di `php.ini` (lihat bagian 3.3), atau folder `vendor/` tidak ikut disalin. |
+| XAMPP: PDF error "The PHP GD extension is required, but is not installed" | Extension `gd` belum diaktifkan di `php.ini`. Buka XAMPP Control Panel → Apache → Config → `php.ini`, hapus tanda `;` di depan `extension=gd`, lalu restart Apache. |
 | Docker dan XAMPP dijalankan bersamaan lalu salah satu gagal start | Rebutan port MySQL 3306 — matikan salah satu. |

@@ -44,34 +44,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <div class="login-page">
-        <div class="login-form-side">
-            <div class="login-form-card">
-                <div class="login-brand">
-                    <img src="assets/images/logo.png" alt="NutriClass">
-                    <span>NutriClass</span>
-                </div>
-                <h1>Login</h1>
-
-                <?php if ($error): ?>
-                    <?php flash_message('error', $error); ?>
-                <?php endif; ?>
-
-                <form method="post" action="login.php">
-                    <div class="field">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required autofocus>
-                    </div>
-                    <div class="field">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" required>
-                    </div>
-                    <button type="submit" class="btn">Login</button>
-                </form>
-            </div>
-        </div>
         <div class="login-showcase">
             <div class="login-showcase-grid"></div>
             <div class="login-showcase-content">
+                <div class="login-showcase-logo">
+                    <img src="assets/images/logo.png" alt="NutriClass">
+                </div>
+                <div class="login-showcase-brand">NutriClass</div>
                 <h2>Menu MBG yang lebih sehat, terpantau otomatis</h2>
                 <p>NutriClass membantu mengklasifikasikan menu Makan Bergizi Gratis menjadi Sehat, Cukup Sehat, atau Tidak Sehat berdasarkan kandungan gizinya.</p>
                 <ul class="login-features">
@@ -94,6 +73,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span>Riwayat &amp; laporan klasifikasi yang bisa diekspor</span>
                     </li>
                 </ul>
+            </div>
+        </div>
+        <div class="login-form-side">
+            <div class="login-form-card">
+                <div class="login-brand">
+                    <img src="assets/images/logo.png" alt="NutriClass">
+                    <span>NutriClass</span>
+                </div>
+                <p class="login-eyebrow">Selamat Datang Kembali</p>
+                <h1>Masuk ke Akun</h1>
+
+                <?php if ($error): ?>
+                    <?php flash_message('error', $error); ?>
+                <?php endif; ?>
+
+                <form method="post" action="login.php">
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required autofocus>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login ke Sistem</button>
+                </form>
+                <p class="login-help-text">Hubungi administrator jika mengalami kendala akses.</p>
             </div>
         </div>
     </div>
